@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#090b12" />
+<title>Pixel.mp4 — Media Studio</title>
+<style>
+:root{--bg:#080a11;--panel:#101420;--panel2:#141a29;--line:rgba(164,177,209,.13);--text:#f3f5ff;--muted:#8992aa;--purple:#9575ff;--blue:#5ca9ff;--cyan:#5be0d0;--green:#70e0a3;--red:#ff718c;--shadow:0 22px 70px rgba(0,0,0,.34);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 72% -10%,rgba(105,78,220,.17),transparent 60%),radial-gradient(700px 450px at 10% 20%,rgba(56,128,210,.10),transparent 62%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;padding:26px 17px;border-right:1px solid var(--line);background:rgba(9,12,20,.82);backdrop-filter:blur(20px);display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:3px 9px 30px}.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#a58aff,#5b8cff 70%,#55d8d0);box-shadow:0 8px 25px rgba(117,106,255,.3);font-weight:900;font-size:17px;color:#0a0d17}.brand-name{font-size:17px;font-weight:850;letter-spacing:-.5px}.brand-name span{color:#a48aff}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}.nav-label{padding:11px 12px 8px;color:#69738b;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#a4aec4;display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:12px;text-align:left;transition:.2s}.nav button:hover{background:rgba(255,255,255,.045);color:#fff}.nav button.active{background:linear-gradient(100deg,rgba(145,117,255,.17),rgba(89,145,255,.08));border-color:rgba(151,117,255,.2);color:#fff}.nav-ico{width:19px;text-align:center;font-size:16px}.nav-count{margin-left:auto;background:#292342;color:#c5b7ff;border-radius:30px;padding:2px 8px;font-size:10px}.sidebar-bottom{margin-top:auto}.tip-card{padding:15px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(145,117,255,.10),rgba(83,157,255,.04))}.tip-card strong{display:block;margin-bottom:5px;font-size:12px}.tip-card p{font-size:11px;color:var(--muted);margin:0}.side-foot{padding:17px 8px 0;color:#69738b;font-size:10px}
+.main{min-width:0;padding:27px clamp(18px,4vw,54px) 60px;max-width:1600px;width:100%;margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:34px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:#e9eaff;font-weight:650}.top-actions{display:flex;align-items:center;gap:10px}.status-pill{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:8px 12px;border-radius:30px;color:#aeb7ca;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.icon-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:#bbc5db}.view{display:none;animation:fade .28s ease}.view.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border:1px solid rgba(156,139,255,.2);border-radius:25px;padding:32px clamp(22px,4vw,42px);background:linear-gradient(110deg,rgba(63,49,119,.46),rgba(26,43,80,.52) 58%,rgba(14,33,47,.62));box-shadow:var(--shadow);margin-bottom:22px}.hero:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-70px;top:-210px;background:rgba(142,119,255,.2);filter:blur(40px)}.hero:after{content:"";position:absolute;width:250px;height:250px;right:15%;bottom:-220px;background:rgba(65,184,210,.15);filter:blur(35px);border-radius:50%}.hero-inner{position:relative;z-index:1;max-width:780px}.eyebrow{color:#b9aaff;font-weight:800;font-size:10px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";height:1px;width:22px;background:#a68aff}.hero h1{font-size:clamp(29px,4vw,44px);line-height:1.1;letter-spacing:-1.7px;margin:13px 0 11px}.hero h1 span{background:linear-gradient(90deg,#c6b4ff,#8fc5ff 75%,#7fe6df);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#b6bfd3;max-width:620px;margin:0 0 20px;font-size:13px}.hero-tags{display:flex;flex-wrap:wrap;gap:8px}.tag{font-size:10px;color:#c7d0e3;border:1px solid rgba(207,214,255,.15);background:rgba(255,255,255,.045);padding:6px 10px;border-radius:30px}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px}.panel{background:linear-gradient(155deg,rgba(20,26,41,.96),rgba(14,19,30,.96));border:1px solid var(--line);border-radius:var(--radius);padding:21px;box-shadow:0 12px 38px rgba(0,0,0,.14);min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}.panel-title{font-size:15px;font-weight:750;letter-spacing:-.2px}.panel-desc{font-size:11px;color:var(--muted);margin-top:3px}.mini-badge{font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:#a8baff;border:1px solid rgba(124,151,255,.2);background:rgba(104,130,255,.08);border-radius:20px;padding:5px 8px;white-space:nowrap}.url-row{display:flex;gap:9px}.field-wrap{position:relative;flex:1;min-width:0}.field-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#77839d;font-size:15px}.url-input{width:100%;height:48px;border:1px solid rgba(155,169,205,.16);outline:none;background:#0a0f19;border-radius:13px;color:#f1f4ff;padding:0 13px 0 40px;transition:.2s}.url-input:focus{border-color:rgba(155,130,255,.7);box-shadow:0 0 0 3px rgba(143,117,255,.12)}.url-input::placeholder{color:#657089}.primary{border:0;border-radius:13px;padding:0 18px;background:linear-gradient(115deg,#9271ff,#628dfb);color:white;font-weight:750;box-shadow:0 8px 20px rgba(117,111,255,.2);transition:.2s;white-space:nowrap}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}.secondary{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:rgba(255,255,255,.04);color:#cad3e6;font-weight:650}.secondary:hover{background:rgba(255,255,255,.08)}.microcopy{font-size:10px;color:#758099;margin-top:10px}.result-box{margin-top:15px;border:1px solid var(--line);background:rgba(7,11,19,.55);border-radius:14px;padding:14px;display:none}.result-box.show{display:block}.result-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.result-status{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px}.result-msg{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.6;overflow-wrap:anywhere}.result-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.meta-chip{border:1px solid var(--line);border-radius:10px;padding:8px;background:rgba(255,255,255,.025);min-width:0}.meta-chip small{display:block;color:#78839c;font-size:9px}.meta-chip b{font-size:11px;display:block;margin-top:2px;overflow-wrap:anywhere}.dropzone{border:1px dashed rgba(150,164,202,.27);border-radius:17px;padding:20px 15px;text-align:center;background:rgba(7,11,18,.35);transition:.2s;cursor:pointer}.dropzone:hover,.dropzone.drag{border-color:#9c86ff;background:rgba(141,117,255,.07)}.drop-icon{width:42px;height:42px;border-radius:13px;margin:0 auto 10px;display:grid;place-items:center;background:rgba(139,119,255,.13);color:#b6a4ff;font-size:20px}.dropzone strong{font-size:12px}.dropzone p{font-size:10px;color:var(--muted);margin:5px 0 12px}.file-action{font-size:10px;color:#b9a7ff;font-weight:750}.file-info{display:none;margin-top:15px}.file-info.show{display:block}.file-overview{display:flex;gap:13px;align-items:center}.thumb{width:100px;height:70px;border-radius:11px;background:#080b12;object-fit:cover;border:1px solid var(--line);flex-shrink:0}.file-name{font-size:12px;font-weight:750;overflow-wrap:anywhere}.file-sub{font-size:10px;color:var(--muted);margin-top:3px}.spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.spec{padding:10px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.022);min-width:0}.spec span{display:block;color:#7f8aa3;font-size:9px}.spec b{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}.file-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.file-buttons button{font-size:10px}.right-stack{display:grid;gap:18px;align-content:start}.quick-stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{border:1px solid var(--line);border-radius:13px;padding:13px;background:rgba(255,255,255,.022)}.stat strong{display:block;font-size:20px;letter-spacing:-.8px}.stat span{display:block;color:var(--muted);font-size:10px;margin-top:2px}.format-list{display:flex;flex-wrap:wrap;gap:7px}.format{padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:#0c111c;color:#aeb9d1;font-size:10px;font-weight:700}.notice{display:flex;gap:10px;padding:12px;border:1px solid rgba(99,169,255,.15);background:rgba(74,136,220,.06);border-radius:12px;color:#aabbd5;font-size:10px;line-height:1.55}.notice b{color:#d9e7ff}.notice-icon{font-size:15px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin:31px 0 13px}.section-heading h2{font-size:16px;margin:0;letter-spacing:-.4px}.section-heading p{font-size:10px;color:var(--muted);margin:4px 0 0}.queue-empty{border:1px dashed var(--line);border-radius:15px;padding:24px;text-align:center;color:#8994ac;font-size:11px}.queue-item{display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:11px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}.queue-item:last-child{border-bottom:0}.queue-icon{height:34px;width:34px;border-radius:10px;background:rgba(142,118,255,.12);display:grid;place-items:center;color:#b7a6ff}.queue-name{font-size:11px;font-weight:700;overflow-wrap:anywhere}.queue-detail{font-size:10px;color:var(--muted);margin-top:2px}.queue-action{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:9px;padding:7px 9px;font-size:10px;color:#c7d1e5}.progress{height:4px;background:#242b3b;border-radius:10px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9878ff,#65c4ef);border-radius:10px}
+.page-title{font-size:29px;letter-spacing:-1px;margin:5px 0 5px}.page-lead{color:var(--muted);font-size:12px;margin:0 0 24px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.table-like{display:grid;gap:0}.table-row{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}.table-row:last-child{border:0}.table-row span{color:var(--muted)}.table-row b{text-align:right;overflow-wrap:anywhere}.empty-state{text-align:center;padding:48px 15px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}.empty-state .big{font-size:30px;margin-bottom:10px}.empty-state b{display:block;color:#e7eaff;font-size:13px;margin-bottom:5px}.toast{position:fixed;right:24px;bottom:24px;max-width:min(360px,calc(100vw - 40px));padding:12px 16px;border:1px solid rgba(156,139,255,.25);border-radius:13px;background:#171d2d;color:#eaf0ff;box-shadow:var(--shadow);font-size:11px;z-index:20;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:none}.small-muted{font-size:10px;color:var(--muted)}.danger{color:#ff9cac}.green{color:#7ce7b0}.blue{color:#95c4ff}.hidden{display:none!important}.footer-note{font-size:10px;color:#626d85;margin-top:28px;text-align:center}
+@media(max-width:1000px){.app{grid-template-columns:215px minmax(0,1fr)}.grid-main{grid-template-columns:1fr}.right-stack{grid-template-columns:1fr 1fr}.main{padding:23px 22px 45px}}
+@media(max-width:700px){.app{display:block}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:rgba(9,12,20,.94);backdrop-filter:blur(18px)}.brand,.nav-label,.sidebar-bottom{display:none}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{justify-content:center;flex-direction:column;gap:3px;padding:7px 3px;font-size:9px;border-radius:10px}.nav-ico{font-size:17px}.nav-count{display:none}.main{padding:19px 14px 105px}.topbar{margin-bottom:21px}.status-pill{font-size:9px;padding:7px 9px}.hero{padding:24px 20px;border-radius:20px}.hero h1{font-size:31px}.panel{padding:16px;border-radius:17px}.url-row{flex-direction:column}.url-row .primary{height:44px}.right-stack{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}.section-heading{margin-top:24px}.result-meta{grid-template-columns:repeat(2,1fr)}.spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-title{font-size:25px}.queue-item{grid-template-columns:32px minmax(0,1fr) auto}.top-actions .icon-btn{display:none}}
+
+.search-results{display:grid;gap:10px;margin-top:12px}.search-section-title{font-size:11px;font-weight:800;letter-spacing:.5px;color:#c7d0e3;margin:15px 0 8px}.yt-result{grid-template-columns:132px minmax(0,1fr) auto;align-items:center}.yt-thumb{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#080b12;border:1px solid var(--line)}.yt-info{min-width:0}.yt-info h3{font-size:12px;margin:0 0 5px;line-height:1.45}.yt-info p{font-size:10px;color:var(--muted);margin:0;line-height:1.55}.yt-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px}.yt-watch{font-size:10px;color:#d1c5ff;text-decoration:none;border:1px solid rgba(151,117,255,.25);padding:8px 10px;border-radius:9px;background:rgba(151,117,255,.08);white-space:nowrap}.yt-watch:hover{background:rgba(151,117,255,.16)}.search-fallback{padding:13px;border:1px solid rgba(151,117,255,.2);border-radius:12px;background:rgba(151,117,255,.06);font-size:11px;color:#b9c3d8;line-height:1.6}.search-fallback a{color:#cbbcff;font-weight:750;text-decoration:none}.archive-result{grid-template-columns:minmax(0,1fr) auto}@media(max-width:700px){.search-result{grid-template-columns:1fr}.yt-result{grid-template-columns:105px minmax(0,1fr)}.yt-thumb{width:105px}.yt-actions{grid-column:1/-1;justify-content:flex-start}.search-result .result-actions{justify-content:flex-start}}.search-result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.02)}.search-result h3{font-size:12px;margin:0 0 5px;line-height:1.45}.search-result p{font-size:10px;color:var(--muted);margin:0;line-height:1.55}.search-result .result-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.search-result button,.search-result a{font-size:10px}.download-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;padding-top:9px;border-top:1px solid var(--line)}.download-links a{color:#c8baff;text-decoration:none;border:1px solid rgba(151,117,255,.22);padding:6px 9px;border-radius:8px;background:rgba(151,117,255,.07)}.download-links a:hover{background:rgba(151,117,255,.15)}@media(max-width:700px){.search-result{grid-template-columns:1fr}.search-result .result-actions{justify-content:flex-start}}
+
+/* Discover result layout overrides */
+.search-result.yt-result{grid-template-columns:132px minmax(0,1fr) auto;align-items:center}
+.search-result.archive-result{grid-template-columns:minmax(0,1fr) auto}
+.search-result.yt-result .yt-thumb{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#080b12;border:1px solid var(--line)}
+.search-result.yt-result .yt-info{min-width:0}
+.search-result.yt-result .yt-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px}
+.search-result.yt-result .yt-watch{font-size:10px;color:#d1c5ff;text-decoration:none;border:1px solid rgba(151,117,255,.25);padding:8px 10px;border-radius:9px;background:rgba(151,117,255,.08);white-space:nowrap}
+@media(max-width:700px){.search-result.yt-result{grid-template-columns:105px minmax(0,1fr)}.search-result.yt-result .yt-thumb{width:105px}.search-result.yt-result .yt-actions{grid-column:1/-1;justify-content:flex-start}}
+
+/* Pixel.mp4 usability pass: larger typography, touch targets and result cards. */
+body{font-size:16px;line-height:1.58}
+.app{grid-template-columns:278px minmax(0,1fr)}
+.main{max-width:1800px;padding:32px clamp(22px,4.3vw,66px) 72px}
+.sidebar{padding:30px 19px}
+.brand{gap:13px}.brand-mark{width:46px;height:46px;font-size:19px}.brand-name{font-size:20px}.brand-sub{font-size:11px}
+.nav button{font-size:15px;padding:13px 14px;border-radius:14px}.nav-ico{font-size:19px}
+.crumb{font-size:14px}.status-pill{font-size:13px;padding:10px 14px}.icon-btn{width:42px;height:42px;font-size:16px}
+.hero{padding:38px clamp(24px,4.4vw,52px);border-radius:28px;margin-bottom:26px}.eyebrow{font-size:12px}.hero h1{font-size:clamp(36px,4.7vw,56px)}.hero p{font-size:16px;max-width:760px}.tag{font-size:12px;padding:8px 12px}
+.panel{padding:26px;border-radius:22px}.panel-head{margin-bottom:20px}.panel-title{font-size:19px}.panel-desc{font-size:14px}.mini-badge{font-size:11px;padding:6px 10px}
+.url-input{height:58px;font-size:16px;padding-left:44px;border-radius:15px}.field-icon{font-size:19px;left:15px}.primary{font-size:15px;padding:0 22px;border-radius:14px}.secondary{font-size:14px;padding:11px 15px;border-radius:13px}.microcopy{font-size:12px;line-height:1.6}.result-msg{font-size:14px;line-height:1.6}
+.dropzone{padding:28px 18px;border-radius:19px}.drop-icon{width:52px;height:52px;font-size:24px}.dropzone strong{font-size:15px}.dropzone p,.file-action{font-size:13px}.thumb{width:125px;height:88px}.file-name{font-size:15px}.file-sub{font-size:13px}.spec-grid{gap:10px}.spec{padding:13px;border-radius:13px}.spec span{font-size:11px}.spec b{font-size:14px}.file-buttons button{font-size:13px}
+.stat{padding:16px}.stat strong{font-size:24px}.stat span{font-size:12px}.format{font-size:12px;padding:8px 10px}.notice{font-size:13px;padding:15px;line-height:1.65}
+.section-heading h2{font-size:19px}.section-heading p{font-size:12px}.queue-name{font-size:14px}.queue-detail{font-size:12px}.queue-action{font-size:12px}.page-title{font-size:34px}.page-lead{font-size:14px}.table-row{font-size:13px}.small-muted,.footer-note{font-size:12px}
+.search-results-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;flex-wrap:wrap}.search-results-toolbar .result-msg{margin:0;flex:1;min-width:220px}.view-toggle{display:flex;gap:5px;padding:4px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.035);flex-shrink:0}.view-toggle button{border:0;border-radius:9px;background:transparent;color:#aeb8cd;padding:9px 13px;font-size:13px;font-weight:750}.view-toggle button.active{background:linear-gradient(110deg,rgba(145,117,255,.28),rgba(91,145,255,.2));color:#fff;box-shadow:inset 0 0 0 1px rgba(167,147,255,.2)}
+.search-results{gap:14px;margin-top:16px}.search-section-title{font-size:14px;letter-spacing:.8px;margin:18px 0 3px}.search-result{padding:17px;border-radius:17px;gap:15px}.search-result h3{font-size:15px;line-height:1.45}.search-result p{font-size:13px;line-height:1.6}.search-result button,.search-result a{font-size:13px}.yt-result{grid-template-columns:190px minmax(0,1fr) auto}.yt-thumb{width:190px;border-radius:13px}.yt-info h3{font-size:16px;margin-bottom:7px}.yt-info p{font-size:13px}.yt-actions{gap:9px;flex-wrap:wrap}.yt-watch,.download-option{font-size:13px;padding:10px 13px;border-radius:11px}.yt-watch{color:#d8ceff}.download-option{border:1px solid rgba(112,220,176,.23);background:linear-gradient(110deg,rgba(71,168,130,.16),rgba(81,139,215,.13));color:#baf5dc;font-weight:800;white-space:nowrap}.download-option:hover{background:rgba(85,190,145,.2)}.source-note{grid-column:1/-1;font-size:11px;color:#7f8aa3;line-height:1.5;margin-top:-2px}.search-fallback{padding:17px;border-radius:15px;font-size:13px}.archive-result{grid-template-columns:minmax(0,1fr) auto}.archive-result h3{font-size:16px}.download-links{gap:9px;padding-top:13px}.download-links a{font-size:13px;padding:10px 12px;border-radius:10px}
+.search-results.cards-view{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));align-items:stretch;gap:18px}.cards-view .search-section-title,.cards-view .search-fallback{grid-column:1/-1}.cards-view .yt-result{grid-template-columns:1fr;align-content:start;align-items:stretch;padding:15px;gap:12px}.cards-view .yt-thumb{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px}.cards-view .yt-info h3{font-size:16px;min-height:2.8em}.cards-view .yt-actions{justify-content:stretch;display:grid;grid-template-columns:1fr 1fr}.cards-view .yt-actions>*{text-align:center;display:flex;align-items:center;justify-content:center;min-height:43px}.cards-view .source-note{margin-top:0}.cards-view .archive-result{grid-template-columns:1fr;align-content:start}.cards-view .archive-result .result-actions{justify-content:flex-start}.cards-view .archive-result h3{font-size:16px}
+.search-results.list-view{grid-template-columns:1fr}.list-view .search-section-title,.list-view .search-fallback{grid-column:1/-1}
+@media(max-width:1000px){.app{grid-template-columns:220px minmax(0,1fr)}.main{padding:26px 24px 55px}.hero{padding:31px 28px}.panel{padding:22px}.yt-result{grid-template-columns:160px minmax(0,1fr)}.yt-actions{grid-column:2;justify-content:flex-start}}
+@media(max-width:700px){body{font-size:16px}.app{display:block}.main{padding:20px 16px 112px}.hero{padding:27px 21px}.hero h1{font-size:34px}.hero p{font-size:15px}.panel{padding:19px}.panel-title{font-size:18px}.panel-desc{font-size:13px}.url-input{height:56px}.url-row .primary{height:52px}.search-results-toolbar{align-items:flex-start}.search-results-toolbar .result-msg{flex-basis:100%;min-width:0}.search-results.cards-view{grid-template-columns:1fr}.cards-view .yt-actions{grid-template-columns:1fr 1fr}.search-results.list-view .yt-result{grid-template-columns:116px minmax(0,1fr)}.search-results.list-view .yt-thumb{width:116px}.search-results.list-view .yt-actions{grid-column:1/-1}.search-result{padding:15px}.yt-info h3,.cards-view .yt-info h3{font-size:15px;min-height:0}.yt-info p{font-size:12px}.download-option,.yt-watch{font-size:12px;padding:10px 9px;white-space:normal}.source-note{font-size:11px}.view-toggle button{font-size:12px;padding:9px 11px}.page-title{font-size:29px}}
+
+
+
+/* Pixel.mp4 — visual refresh: prominent artwork, readable metadata, calmer hierarchy. */
+:root{--bg:#070a12;--panel:#101725;--panel2:#151f31;--line:rgba(166,184,220,.16);--muted:#9ca9c2;--radius:22px}
+body{font-size:16px;line-height:1.6;background:radial-gradient(1000px 520px at 80% -8%,rgba(111,83,239,.19),transparent 62%),radial-gradient(760px 500px at 8% 30%,rgba(47,128,202,.11),transparent 62%),#070a12}
+.main{max-width:1900px;padding:30px clamp(20px,3.5vw,58px) 76px}
+.hero{padding:27px clamp(22px,3.4vw,42px);margin-bottom:20px;border-radius:25px}
+.hero h1{font-size:clamp(34px,4vw,48px);margin:9px 0 8px;letter-spacing:-1.3px}
+.hero p{font-size:15px;line-height:1.65;margin-bottom:15px}
+.hero-tags{gap:7px}.tag{font-size:11px;padding:7px 10px}
+.search-panel{padding:25px 26px 28px}
+.search-panel .panel-title{font-size:21px}.search-panel .panel-desc{font-size:14px}
+.search-panel .url-input{height:60px;font-size:17px}
+.search-panel .primary{min-width:104px;font-size:16px}
+.search-panel .microcopy{font-size:12px}
+.search-results-toolbar{padding:13px 0 12px;border-top:1px solid var(--line);margin-top:18px}
+.search-results-toolbar .result-msg{font-size:13px;min-width:240px}
+.view-toggle button{font-size:14px;padding:10px 15px}
+.search-results{gap:17px;margin-top:14px;align-items:stretch}
+.search-section-title{grid-column:1/-1;display:flex;align-items:center;gap:11px;margin:22px 0 1px;padding:0 2px;color:#e8ebff;font-size:17px;letter-spacing:0}
+.search-section-title>span{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,rgba(151,117,255,.22),rgba(88,157,255,.13));color:#c7b6ff;font-size:18px}
+.search-section-title b{display:block;font-size:17px;font-weight:850;letter-spacing:-.25px}
+.search-section-title small{display:block;font-size:12px;font-weight:500;color:#8e9bb5;margin-top:1px}
+.search-result{min-width:0;border:1px solid rgba(164,182,222,.16);background:linear-gradient(155deg,rgba(23,32,50,.98),rgba(14,21,35,.98));box-shadow:0 10px 28px rgba(0,0,0,.16);border-radius:20px}
+.search-results.cards-view{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.search-results.cards-view .search-result.yt-result{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;min-width:0;}
+.search-results.cards-view .search-result.yt-result .yt-cover{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#202943,#111827);isolation:isolate}
+.search-results.cards-view .search-result.yt-result .yt-thumb{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;transition:transform .35s ease;}
+.search-results.cards-view .search-result.yt-result:hover .yt-thumb{transform:scale(1.035)}
+.yt-cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(4,7,13,.42));pointer-events:none;z-index:1}
+.yt-duration{position:absolute;z-index:2;right:12px;bottom:11px;padding:5px 8px;background:rgba(3,6,12,.88);border:1px solid rgba(255,255,255,.12);border-radius:7px;color:white;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.yt-platform{position:absolute;z-index:2;top:12px;left:12px;padding:5px 9px;border:1px solid rgba(255,255,255,.18);border-radius:7px;background:rgba(4,7,13,.72);color:#fff;font-size:10px;font-weight:900;letter-spacing:1.1px}
+.yt-card-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:18px 19px 16px}
+.yt-channel-row{display:flex;align-items:center;gap:9px;min-width:0;margin-bottom:11px}
+.yt-channel-avatar{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#9b80ff,#4f9ce9);color:#090d18;font-weight:900;font-size:13px}
+.yt-channel-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9d3e7;font-size:13px;font-weight:750}
+.yt-source-label{margin-left:auto;flex:0 0 auto;color:#9ca9c2;font-size:10px;border:1px solid var(--line);border-radius:20px;padding:4px 8px;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yt-info h3{font-size:18px;line-height:1.38;letter-spacing:-.35px;font-weight:850;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.76em;color:#f3f5ff}
+.yt-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.yt-meta-item{display:flex;align-items:center;gap:8px;min-width:0;padding:10px 9px;border:1px solid rgba(167,184,220,.12);border-radius:12px;background:rgba(5,10,19,.36)}
+.yt-meta-item .meta-icon{font-size:16px;color:#aa9aff;flex:0 0 auto}
+.yt-meta-item small{display:block;color:#8492ad;font-size:9px;font-weight:850;letter-spacing:.6px;line-height:1.25}
+.yt-meta-item b{display:block;color:#e1e8f8;font-size:11px;font-weight:750;margin-top:3px;line-height:1.3;overflow-wrap:anywhere}
+.yt-description{font-size:12px!important;line-height:1.6!important;color:#9eabc3!important;margin:0 0 15px!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.1em}
+.yt-card-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:13px;border-top:1px solid rgba(167,184,220,.12)}
+.yt-channel-id{font-size:10px;color:#8190aa;overflow-wrap:anywhere}
+.yt-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.yt-watch,.download-option{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 13px;border-radius:11px;font-size:12px!important;font-weight:800;text-decoration:none;white-space:normal}
+.yt-watch{border:1px solid rgba(151,117,255,.3);background:rgba(151,117,255,.12);color:#e0d8ff}
+.yt-watch:hover{background:rgba(151,117,255,.21)}
+.download-option{border:1px solid rgba(112,220,176,.26);background:linear-gradient(110deg,rgba(71,168,130,.18),rgba(81,139,215,.14));color:#baf5dc}
+.download-option:hover{background:rgba(85,190,145,.22)}
+.yt-result .source-note{font-size:11px;line-height:1.5;color:#8290a9;margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(167,184,220,.09)}
+/* Archive cards share the same visual scale and information hierarchy. */
+.search-results.cards-view .search-result.archive-result{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+.archive-cover{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:linear-gradient(135deg,#26304a,#111827)}
+.archive-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.archive-cover>span{position:absolute;left:12px;top:12px;padding:5px 9px;border-radius:7px;background:rgba(4,7,13,.78);border:1px solid rgba(255,255,255,.16);font-size:10px;letter-spacing:1px;font-weight:850;color:#fff}
+.archive-card-body{padding:18px 19px;display:flex;flex-direction:column;flex:1;gap:11px}
+.archive-card-body h3{font-size:18px;line-height:1.4;color:#f3f5ff;margin:0}
+.archive-card-body>p{font-size:13px;line-height:1.6;color:#a4b0c6;margin:0}
+.archive-meta{display:flex;gap:8px;flex-wrap:wrap;color:#9aa8c0;font-size:11px}
+.archive-meta span{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(5,10,19,.3)}
+.archive-card-body .result-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:3px}
+.archive-card-body .result-actions>*{font-size:13px!important}
+.search-fallback{font-size:14px;padding:18px;border-radius:15px;line-height:1.65}
+.search-fallback a{color:#d1c5ff}
+/* List mode remains compact but keeps a legible thumbnail and all metadata. */
+.search-results.list-view{grid-template-columns:1fr;gap:12px}
+.search-results.list-view .search-result.yt-result{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);align-items:start;padding:14px;gap:16px}
+.search-results.list-view .yt-cover{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:13px;background:#111827}
+.search-results.list-view .yt-thumb{width:100%;height:100%;object-fit:cover;border-radius:13px}
+.search-results.list-view .yt-card-body{padding:2px 2px 2px 0}
+.search-results.list-view .yt-info h3{font-size:18px;min-height:0}
+.search-results.list-view .yt-meta-grid{max-width:700px}
+.search-results.list-view .yt-actions{justify-content:flex-start}
+.search-results.list-view .search-result.archive-result{display:grid;grid-template-columns:220px minmax(0,1fr);padding:14px;gap:16px}
+.search-results.list-view .archive-cover{border-radius:12px}
+.search-results.list-view .archive-card-body{padding:2px 0}
+@media(max-width:1000px){
+  .main{padding-left:22px;padding-right:22px}
+  .search-panel{padding:22px}
+  .search-results.cards-view{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+  .yt-card-body{padding:15px}
+  .yt-info h3,.archive-card-body h3{font-size:16px}
+  .yt-meta-grid{gap:6px}
+  .yt-meta-item{padding:8px 7px;gap:6px}
+  .yt-meta-item b{font-size:10px}
+  .yt-actions{gap:6px}
+  .yt-watch,.download-option{padding:9px 10px;min-height:40px;font-size:11px!important}
+  .search-results.list-view .search-result.yt-result{grid-template-columns:190px minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .main{padding:18px 14px 112px}
+  .hero{padding:23px 19px}
+  .hero h1{font-size:34px}
+  .hero p{font-size:14px}
+  .search-panel{padding:17px}
+  .search-panel .url-row{gap:9px}
+  .search-panel .url-input{height:54px;font-size:16px}
+  .search-results.cards-view{grid-template-columns:1fr}
+  .search-section-title{font-size:16px}
+  .yt-card-body,.archive-card-body{padding:16px}
+  .yt-info h3,.archive-card-body h3{font-size:17px}
+  .yt-meta-item{padding:9px 8px}
+  .yt-meta-item small{font-size:9px}
+  .yt-meta-item b{font-size:11px}
+  .yt-description{font-size:12px!important}
+  .yt-card-footer{align-items:flex-start}
+  .yt-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .yt-actions>*{width:100%}
+  .search-results.list-view .search-result.yt-result{grid-template-columns:116px minmax(0,1fr);gap:12px}
+  .search-results.list-view .yt-card-body{padding:0}
+  .search-results.list-view .yt-meta-grid{grid-column:1/-1;grid-template-columns:1fr 1fr}
+  .search-results.list-view .yt-card-footer,.search-results.list-view .yt-description,.search-results.list-view .source-note{grid-column:1/-1}
+  .search-results.list-view .search-result.archive-result{grid-template-columns:116px minmax(0,1fr);gap:12px}
+  .search-results.list-view .archive-card-body{padding:0}
+  .search-results.list-view .archive-card-body>p{font-size:11px}
+}
+@media(max-width:390px){.yt-meta-grid{grid-template-columns:1fr 1fr}.yt-meta-item:last-child{grid-column:1/-1}.yt-actions{grid-template-columns:1fr}}
+
+</style>
+
+<style id="pixel-neutral-theme">
+:root{--purple:#7faeaa;--blue:#8aa6b8;--cyan:#83c9bd}
+body{background:radial-gradient(850px 420px at 72% -12%,rgba(104,145,143,.09),transparent 62%),radial-gradient(650px 380px at 10% 18%,rgba(104,132,151,.07),transparent 62%),var(--bg)}
+.brand-mark{background:linear-gradient(135deg,#a8c6c0,#718f9d 72%,#668b86);box-shadow:0 8px 25px rgba(90,130,125,.16)}
+.brand-name span,.eyebrow,.file-action{color:#9bbab3}
+.nav button.active{background:rgba(125,157,153,.12);border-color:rgba(145,180,174,.2)}
+.tip-card,.hero{background:linear-gradient(115deg,rgba(74,96,98,.30),rgba(30,52,64,.42) 60%,rgba(14,38,45,.55));border-color:rgba(148,177,174,.18)}
+.hero:before{background:rgba(117,157,151,.11)}
+.hero h1 span{background:linear-gradient(90deg,#c2d4ce,#a8c4d0 75%,#9dd4c9);-webkit-background-clip:text;background-clip:text}
+.eyebrow:before{background:#8eaaa4}
+.primary{background:linear-gradient(115deg,#607f7d,#547b91);box-shadow:0 8px 20px rgba(70,111,119,.15)}
+.url-input:focus{border-color:rgba(132,174,169,.65);box-shadow:0 0 0 3px rgba(132,174,169,.10)}
+.dropzone:hover,.dropzone.drag{border-color:#829f9b;background:rgba(126,163,155,.06)}
+.drop-icon{background:rgba(126,163,155,.12);color:#a9c7bf}
+.search-section-title>span{background:linear-gradient(135deg,rgba(123,157,151,.19),rgba(88,128,145,.12));color:#b3ccc5}
+.yt-meta-item .meta-icon{color:#a5bdb7}
+.yt-channel-avatar{background:linear-gradient(135deg,#a9c4bc,#668c98);color:#0a1115}
+.yt-watch{border-color:rgba(130,164,160,.3);background:rgba(130,164,160,.10);color:#d2e2dd}
+.yt-watch:hover{background:rgba(130,164,160,.17)}
+.download-option{border-color:rgba(112,190,158,.28);background:rgba(69,137,111,.13);color:#c0ead8}
+.download-option:hover{background:rgba(69,157,119,.2)}
+.search-fallback a{color:#b8d3ca}
+.view-toggle button.active{background:#344c50;color:#e0eeea;border-color:#58736f}
+.mini-badge{color:#b3c9c5;border-color:rgba(130,164,160,.2);background:rgba(104,145,143,.08)}
+</style>
+<style id="pixel-apk-neutral-polish">
+:root{--purple:#8aa7a2;--blue:#8da7b8;--cyan:#91c6bb}
+body{background:radial-gradient(900px 500px at 72% -10%,rgba(103,137,133,.08),transparent 60%),radial-gradient(700px 450px at 10% 20%,rgba(91,122,143,.07),transparent 62%),var(--bg)}
+.brand-mark{background:linear-gradient(135deg,#b5c9c2,#7f9da5 72%,#658e87);box-shadow:0 8px 25px rgba(90,130,125,.16)}
+.primary{background:linear-gradient(115deg,#607f7d,#547b91);box-shadow:0 8px 20px rgba(70,111,119,.15)}
+.yt-watch,.view-toggle button.active{border-color:rgba(130,164,160,.3);background:rgba(130,164,160,.10);color:#d2e2dd}
+.yt-meta-item .meta-icon{color:#a5bdb7}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">P.</div><div><div class="brand-name">Pixel<span>.mp4</span></div><div class="brand-sub">Media Studio</div></div></div>
+    <div class="nav-label">Çalışma alanı</div>
+    <nav class="nav" aria-label="Ana menü">
+      <button class="active" data-view="studio"><span class="nav-ico">⌂</span>Stüdyo</button>
+      <button data-view="queue"><span class="nav-ico">⇩</span>İndirmeler <span class="nav-count" id="queueCount">0</span></button>
+      <button data-view="history"><span class="nav-ico">◷</span>Geçmiş</button>
+      <button data-view="about"><span class="nav-ico">ⓘ</span>Hakkında</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="tip-card"><strong>✦ Küçük bir ipucu</strong><p>Dosyayı buraya sürükleyip bırakarak teknik bilgilerini anında görebilirsin.</p></div>
+      <div class="side-foot">PIXEL.MP4 · BROWSER EDITION</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Pixel.mp4 <span style="color:#5d6881">/</span> <b id="crumbName">Stüdyo</b></div><div class="top-actions"><div class="status-pill"><i class="dot"></i> Tarayıcıda çalışıyor</div><button class="icon-btn" id="helpBtn" title="Bilgi">?</button></div></header>
+
+    <section class="view active" id="view-studio">
+      <div class="hero"><div class="hero-inner"><div class="eyebrow">YOUR PERSONAL MEDIA SPACE</div><h1>Medyanı keşfet.<br><span>Detayları kontrol et.</span></h1><p>Video ve ses dosyalarını incele, teknik özelliklerini gör, doğrudan medya bağlantılarını kontrol et ve indirme işlemlerini tek bir yerde yönet.</p><div class="hero-tags"><span class="tag">✦ Dosya analiz aracı</span><span class="tag">↗ MP4 · MP3 · WAV</span><span class="tag">◈ Kalite ve metadata</span></div></div></div>
+      <div class="panel search-panel" style="margin-bottom:18px">
+        <div class="panel-head"><div><div class="panel-title">Video ara</div><div class="panel-desc">URL girmeden YouTube ve açık video arşivlerinde başlıkla ara.</div></div><span class="mini-badge">DISCOVER</span></div>
+        <div class="url-row"><div class="field-wrap"><span class="field-icon">⌕</span><input class="url-input" id="searchInput" type="search" placeholder="Örn. nature 4K, city timelapse…" autocomplete="off"></div><button class="primary" id="searchArchiveBtn">Ara&nbsp; →</button></div>
+        <div class="file-buttons" style="margin-top:10px"><button class="secondary" id="searchYoutubeBtn">YouTube'da aç ↗</button><button class="secondary" id="cancelSearchBtn" style="display:none">Aramayı durdur</button><span class="microcopy" style="margin:7px 0 0">Arama sonuçları kullanılabilir API sunucularına bağlıdır. Sunucu yanıt vermezse YouTube'un kendi arama sayfasını açabilirsin.</span></div>
+        <details style="margin-top:12px;border-top:1px solid var(--line);padding-top:11px">
+          <summary style="cursor:pointer;color:#bdb2ff;font-size:11px;font-weight:750">Gelişmiş arama ayarı · Resmî YouTube API anahtarı (isteğe bağlı)</summary>
+          <div style="margin-top:10px"><input class="url-input" id="youtubeApiKey" type="password" placeholder="YouTube Data API v3 anahtarı (isteğe bağlı)" autocomplete="off" spellcheck="false" aria-label="YouTube Data API anahtarı"><p class="microcopy">Anahtar yalnızca bu sekmede tutulur. Google Cloud'da anahtarı sadece YouTube Data API v3 ile sınırlandır. Anahtar girilmezse herkese açık Invidious sunucuları denenir; bunlar her zaman çevrimiçi olmayabilir.</p></div>
+        </details>
+        <div class="search-results-toolbar">
+          <div id="searchStatus" class="result-msg" aria-live="polite"></div>
+          <div class="view-toggle" role="group" aria-label="Sonuç görünümü">
+            <button type="button" data-result-view="list" aria-pressed="false">☰ Liste</button>
+            <button type="button" data-result-view="cards" class="active" aria-pressed="true">▦ Kartlar</button>
+          </div>
+        </div>
+        <div id="searchResults" class="search-results cards-view"></div>
+      </div>
+      <div class="grid-main">
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">Bağlantı analizi</div><div class="panel-desc">İzin verilen doğrudan medya URL'sinin teknik bilgilerini kontrol et.</div></div><span class="mini-badge">URL INSPECTOR</span></div>
+          <div class="url-row"><div class="field-wrap"><span class="field-icon">↗</span><input class="url-input" id="urlInput" type="url" placeholder="https://site.com/video.mp4" autocomplete="url" spellcheck="false"></div><button class="primary" id="inspectBtn">Analiz et&nbsp; →</button></div>
+          <div class="microcopy">Doğrudan .mp4, .webm, .mp3, .m4a veya benzeri medya dosyası bağlantısı gir.</div>
+          <div class="result-box" id="urlResult" aria-live="polite"></div>
+          <div style="height:1px;background:var(--line);margin:20px 0"></div>
+          <div class="panel-head"><div><div class="panel-title">Dosyadan incele</div><div class="panel-desc">Cihazındaki bir video veya ses dosyasını seç.</div></div><span class="mini-badge">LOCAL FILE</span></div>
+          <div class="dropzone" id="dropzone"><div class="drop-icon">⇧</div><strong>Dosyanı buraya bırak</strong><p>veya cihazından bir video / ses dosyası seç</p><span class="file-action">DOSYA SEÇ →</span><input id="fileInput" type="file" accept="video/*,audio/*,.mp4,.m4v,.mov,.webm,.mkv,.mp3,.m4a,.aac,.wav,.ogg,.flac" hidden></div>
+          <div class="file-info" id="fileInfo"></div>
+        </div>
+        <div class="right-stack">
+          <div class="panel"><div class="panel-head"><div><div class="panel-title">Hızlı özet</div><div class="panel-desc">Bu oturumdaki çalışma alanın</div></div><span class="mini-badge">LIVE</span></div><div class="quick-stat"><div class="stat"><strong id="statFiles">0</strong><span>İncelenen dosya</span></div><div class="stat"><strong id="statQueue">0</strong><span>İndirme kuyruğu</span></div><div class="stat"><strong>MP4</strong><span>Video odağı</span></div><div class="stat"><strong>MP3</strong><span>Ses dışa aktarma</span></div></div></div>
+          <div class="panel"><div class="panel-head"><div><div class="panel-title">Desteklenen biçimler</div><div class="panel-desc">Tarayıcı ve dosyaya bağlı olarak</div></div></div><div class="format-list"><span class="format">MP4</span><span class="format">WEBM</span><span class="format">MOV*</span><span class="format">MP3</span><span class="format">M4A</span><span class="format">WAV</span><span class="format">OGG*</span></div><p class="small-muted" style="margin:12px 0 0">* Tarayıcının oynatma / çözümleme desteğine bağlıdır.</p></div>
+          <div class="notice"><span class="notice-icon">ⓘ</span><div><b>Önemli:</b> Pixel.mp4 tek HTML ve tarayıcı tabanlıdır. YouTube araması başlık/kapak gibi herkese açık sonuç bilgilerini gösterir; izleme YouTube’da yapılır. Korumalı platform videolarını çekmez. Yalnızca doğrudan medya bağlantılarını, açık arşiv dosyalarını ve cihazındaki dosyaları işler.</div></div>
+        </div>
+      </div>
+      <div class="section-heading"><div><h2>Son işlemler</h2><p>Bu oturumdaki son indirme ve analizler.</p></div><button class="secondary" id="viewQueueBtn">Tümünü gör&nbsp; →</button></div>
+      <div class="panel" id="recentPanel"><div class="queue-empty" id="recentEmpty">Henüz işlem yok. Bir bağlantı analiz et veya dosya seçerek başla.</div><div id="recentList"></div></div>
+    </section>
+
+    <section class="view" id="view-queue">
+      <h1 class="page-title">İndirme kuyruğu</h1><p class="page-lead">Başlattığın doğrudan medya indirmeleri ve durumları.</p>
+      <div class="panel"><div class="panel-head"><div><div class="panel-title">Kuyruk</div><div class="panel-desc">Dosyalar tarayıcı üzerinden indirilir.</div></div><button class="secondary" id="clearQueue">Temizle</button></div><div id="queueList"><div class="empty-state"><div class="big">⇩</div><b>Kuyruk şimdilik boş</b>Doğrudan bir medya bağlantısını analiz edip indirmeyi başlat.</div></div></div>
+    </section>
+
+    <section class="view" id="view-history">
+      <h1 class="page-title">İşlem geçmişi</h1><p class="page-lead">Bu tarayıcıda kaydedilen son analizler ve indirme işlemleri.</p>
+      <div class="panel"><div class="panel-head"><div><div class="panel-title">Geçmiş kayıtları</div><div class="panel-desc">Kayıtlar bu cihazın tarayıcısında saklanır.</div></div><button class="secondary" id="clearHistory">Geçmişi sil</button></div><div id="historyList"><div class="empty-state"><div class="big">◷</div><b>Henüz geçmiş yok</b>Yaptığın işlemler burada görünür.</div></div></div>
+    </section>
+
+    <section class="view" id="view-about">
+      <h1 class="page-title">Pixel.mp4 hakkında</h1><p class="page-lead">Hafif, tek dosyalık medya inceleme ve indirme aracı.</p>
+      <div class="two-col"><div class="panel"><div class="panel-title">Neler yapabilir?</div><div class="table-like" style="margin-top:12px"><div class="table-row"><span>Yerel dosya analizi</span><b class="green">Desteklenir</b></div><div class="table-row"><span>Çözünürlük / süre / boyut</span><b class="green">Desteklenir</b></div><div class="table-row"><span>Doğrudan medya URL'si</span><b class="green">CORS izin verirse</b></div><div class="table-row"><span>MP3 dışa aktarma</span><b class="green">Yerel dosyadan</b></div><div class="table-row"><span>Toplu / korumalı platform indirme</span><b class="danger">Desteklenmez</b></div></div></div><div class="panel"><div class="panel-title">Gizlilik ve sınırlar</div><p class="small-muted" style="font-size:11px;line-height:1.8">Dosya analizi cihazında, tarayıcı içinde yapılır. Seçtiğin yerel dosya herhangi bir sunucuya yüklenmez. Geçmiş bilgisi tarayıcının yerel depolamasında tutulur. MP3 dönüştürme için kodlayıcı kütüphanesi gerektiğinde jsDelivr üzerinden yüklenir. İndirme ve dönüştürme işlemlerini yalnızca kullanımına izin verilen içeriklerde yap.</p><div class="notice" style="margin-top:14px"><span>⚑</span><div>Tarayıcı güvenlik kuralları nedeniyle başka sitelerin sayfalarından medya akışı veya metadata okunamayabilir. Bu durumda Pixel.mp4 bağlantıyı atlatmaya çalışmaz.</div></div></div></div>
+    </section>
+    <div class="footer-note">PIXEL.MP4 · MADE FOR YOUR MEDIA WORKFLOW</div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const state={selected:null,objectUrl:null,queue:[],history:[],filesAnalyzed:0,lastUrl:null};
+const platformHosts=['youtube.com','youtu.be','instagram.com','tiktok.com','facebook.com','fb.watch','x.com','twitter.com'];
+const fmtBytes=n=>{if(!Number.isFinite(n)||n<0)return 'Bilinmiyor';if(n===0)return '0 B';const u=['B','KB','MB','GB','TB'];const i=Math.min(Math.floor(Math.log(n)/Math.log(1024)),u.length-1);return (n/Math.pow(1024,i)).toFixed(i===0?0:2)+' '+u[i]};
+const fmtTime=s=>{if(!Number.isFinite(s)||s<0)return 'Bilinmiyor';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=Math.floor(s%60);return h?`${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`:`${m}:${String(sec).padStart(2,'0')}`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),3200)}
+function bytesFromHeader(headers){const v=headers.get('content-length');return v?Number(v):null}
+function addHistory(kind,title,detail){const entry={kind,title,detail,time:new Date().toLocaleString('tr-TR')};state.history.unshift(entry);state.history=state.history.slice(0,60);try{localStorage.setItem('pixelmp4_history',JSON.stringify(state.history))}catch{}renderHistory();renderRecent()}
+try{state.history=JSON.parse(localStorage.getItem('pixelmp4_history')||'[]')}catch{state.history=[]}
+function switchView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));const labels={studio:'Stüdyo',queue:'İndirmeler',history:'Geçmiş',about:'Hakkında'};$('crumbName').textContent=labels[name]||'Stüdyo';window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+$('viewQueueBtn').addEventListener('click',()=>switchView('queue'));$('helpBtn').addEventListener('click',()=>switchView('about'));
+function isPlatformPage(url){try{const host=new URL(url).hostname.toLowerCase().replace(/^www\./,'');return platformHosts.some(p=>host===p||host.endsWith('.'+p))}catch{return false}}
+function guessType(url,contentType=''){const x=(contentType||'').toLowerCase();if(x.includes('video/'))return 'Video';if(x.includes('audio/'))return 'Ses';const p=(new URL(url)).pathname.toLowerCase();if(/\.(mp4|m4v|mov|webm|mkv|ogv)$/.test(p))return 'Video';if(/\.(mp3|m4a|aac|wav|ogg|flac)$/.test(p))return 'Ses';if(/\.m3u8$|\.mpd$/.test(p))return 'Akış manifesti';return 'Bilinmeyen medya'}
+function resultMarkup(status,title,message,meta='',actions=''){return `<div class="result-top"><div class="result-status">${status==='ok'?'<span class="green">●</span>':status==='warn'?'<span style="color:#f2c36c">●</span>':'<span class="danger">●</span>'}${esc(title)}</div>${actions}</div><div class="result-msg">${esc(message)}</div>${meta?`<div class="result-meta">${meta}</div>`:''}`}
+function chip(label,value){return `<div class="meta-chip"><small>${esc(label)}</small><b>${esc(value)}</b></div>`}
+async function inspectUrl(){const raw=$('urlInput').value.trim();if(!raw){toast('Önce bir bağlantı gir.');return}let url;try{url=new URL(raw);if(!['http:','https:'].includes(url.protocol))throw 0}catch{$('urlResult').classList.add('show');$('urlResult').innerHTML=resultMarkup('bad','Geçersiz bağlantı','Geçerli bir http veya https URL adresi gir.');return}
+$('inspectBtn').disabled=true;$('inspectBtn').textContent='Kontrol ediliyor…';$('urlResult').classList.add('show');$('urlResult').innerHTML=resultMarkup('warn','Bağlantı kontrol ediliyor','Sunucudan içerik türü ve dosya bilgileri isteniyor…');
+if(isPlatformPage(url.href)){$('urlResult').innerHTML=resultMarkup('warn','Platform sayfası algılandı','Bu adres doğrudan medya dosyası değil, bir platform sayfası. Pixel.mp4 korumalı içerikleri veya platform kısıtlamalarını aşarak indirme yapmaz. İçerik sana aitse platformun kendi indirme / dışa aktarma seçeneklerini kullanabilir ya da izinli doğrudan medya bağlantısı ekleyebilirsin.');$('inspectBtn').disabled=false;$('inspectBtn').textContent='Analiz et  →';addHistory('Platform linki',url.hostname,'Platform sayfası — indirme yapılmadı');return}
+let headers=null,statusText='';try{let r=await fetch(url.href,{method:'HEAD',mode:'cors',redirect:'follow'});if(!r.ok&&r.status!==405)throw new Error('HTTP '+r.status);headers=r.headers;statusText='HTTP '+r.status}catch(e){try{const r=await fetch(url.href,{method:'GET',headers:{Range:'bytes=0-0'},mode:'cors',redirect:'follow'});if(!r.ok&&r.status!==206)throw new Error('HTTP '+r.status);headers=r.headers;statusText='HTTP '+r.status;if(r.body)await r.body.cancel()}catch(err){$('urlResult').innerHTML=resultMarkup('warn','Bağlantı incelenemedi','Tarayıcı bu sunucudan teknik başlıkları okuyamadı (CORS, erişim izni veya sunucu kısıtlaması). Bu, bağlantının bozuk olduğu anlamına gelmez. Doğrudan medya URL’si olduğundan eminsen bağlantıyı yeni sekmede açabilirsin.',chip('Kontrol',String(err.message||'Tarayıcı erişimi engelledi')) ,`<button class="secondary" id="openUrlBtn">Bağlantıyı aç ↗</button>`);$('openUrlBtn').onclick=()=>window.open(url.href,'_blank','noopener');$('inspectBtn').disabled=false;$('inspectBtn').textContent='Analiz et  →';addHistory('URL kontrolü',url.hostname,'Tarayıcı erişim kısıtlaması');return}}
+const ct=headers.get('content-type')||'Belirtilmedi';const size=bytesFromHeader(headers);const last=headers.get('last-modified')||'Belirtilmedi';const ranges=headers.get('accept-ranges')||'Belirtilmedi';const type=guessType(url.href,ct);const isManifest=type==='Akış manifesti';const meta=chip('İçerik türü',type)+chip('Dosya boyutu',size==null?'Sunucu bildirmedi':fmtBytes(size))+chip('MIME türü',ct.split(';')[0])+chip('Son değişiklik',last)+chip('Range desteği',ranges)+chip('Sunucu',statusText);
+const canDownload=!isManifest&&(type==='Video'||type==='Ses'||/\.(mp4|m4v|mov|webm|mkv|mp3|m4a|aac|wav|ogg|flac)(\?|$)/i.test(url.href));
+state.lastUrl=url.href;$('urlResult').innerHTML=resultMarkup(canDownload?'ok': 'warn',canDownload?'Medya bağlantısı bulundu':'Bağlantı yanıt verdi',isManifest?'Bu bir akış manifesti. Bu sürüm HLS/DASH akışlarını birleştirmez.':`Sunucu yanıtı alındı. Bazı bilgiler sunucunun gönderdiği başlıklara bağlıdır. ${size==null?'Dosya boyutu bildirilmiyor.':''}`,meta,canDownload?'<button class="primary" id="downloadUrlBtn" style="height:34px;padding:0 12px;font-size:10px">İndirmeyi başlat ↓</button>':`<button class="secondary" id="openUrlBtn">Bağlantıyı aç ↗</button>`);
+if(canDownload){$('downloadUrlBtn').onclick=()=>downloadDirect(url.href,url.pathname.split('/').pop()||'pixel-media',type)}else{$('openUrlBtn').onclick=()=>window.open(url.href,'_blank','noopener')}
+$('inspectBtn').disabled=false;$('inspectBtn').textContent='Analiz et  →';addHistory('URL analizi',url.hostname,`${type} · ${size==null?'boyut yok':fmtBytes(size)}`)
+}
+
+// Search metadata only. Platform page results are never turned into protected-media downloads.
+const archiveSearchUrl='https://archive.org/advancedsearch.php';
+// These are the public instances currently listed by Invidious documentation.
+// Public relays can become unavailable, so every call below has a hard timeout.
+const videoSearchInstances=[
+  'https://inv.nadeko.net',
+  'https://invidious.nerdvpn.de',
+  'https://yt.chocolatemoo53.com',
+  'https://invidious.tiekoetter.com'
+];
+let activeSearchController=null;
+$('searchArchiveBtn').addEventListener('click',searchAllSources);
+$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchAllSources()}});
+$('searchYoutubeBtn').addEventListener('click',()=>{const q=$('searchInput').value.trim();if(!q){toast('Önce arama terimi yaz.');return}window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener');addHistory('YouTube araması',q,'YouTube resmî arama sonuçları açıldı')});
+$('cancelSearchBtn').addEventListener('click',()=>{if(activeSearchController)activeSearchController.abort()});
+function compactCount(value){if(typeof value==='string'&&value.trim())return value;const n=Number(value||0);if(!Number.isFinite(n)||n<=0)return 'Görüntülenme bilgisi yok';try{return new Intl.NumberFormat('tr-TR',{notation:'compact',maximumFractionDigits:1}).format(n)+' görüntülenme'}catch{return n.toLocaleString('tr-TR')+' görüntülenme'}}
+function youtubeThumb(video){if(video.thumbnail)return video.thumbnail;const thumbs=Array.isArray(video.videoThumbnails)?video.videoThumbnails:[];const preferred=thumbs.find(t=>t.quality==='maxres')||thumbs.find(t=>t.quality==='high')||thumbs.find(t=>t.quality==='medium')||thumbs[thumbs.length-1];return preferred?.url||(video.videoId?`https://i.ytimg.com/vi/${encodeURIComponent(video.videoId)}/hqdefault.jpg`:'')}
+function isoDurationSeconds(value){if(!value)return null;const m=String(value).match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);return m?(Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0)):null}
+async function fetchJsonTimed(url,timeoutMs=5000,parentSignal=null){
+  const controller=new AbortController();let timer;
+  const abortFromParent=()=>controller.abort();
+  if(parentSignal){if(parentSignal.aborted)controller.abort();else parentSignal.addEventListener('abort',abortFromParent,{once:true})}
+  timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+    let payload;
+    if(window.PixelNative && typeof window.PixelNative.requestJson==='function'){
+      payload=await new Promise((resolve,reject)=>{
+        const callbackId='px_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+        const onAbort=()=>{delete window.__pixelNativeCallbacks[callbackId];reject(new Error('Arama iptal edildi'))};
+        window.__pixelNativeCallbacks=window.__pixelNativeCallbacks||{};
+        window.__pixelNativeCallbacks[callbackId]=(ok,body)=>{controller.signal.removeEventListener('abort',onAbort);if(!ok)reject(new Error(body||'Ağ isteği başarısız'));else{try{resolve(JSON.parse(body))}catch(e){reject(new Error('Geçersiz JSON yanıtı'))}}};
+        controller.signal.addEventListener('abort',onAbort,{once:true});
+        window.PixelNative.requestJson(url,callbackId);
+      });
+      return payload;
+    }
+    const response=await fetch(url,{signal:controller.signal,headers:{'Accept':'application/json'},cache:'no-store'});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    return await response.json();
+  }catch(error){
+    if(controller.signal.aborted)throw new Error(parentSignal?.aborted?'Arama iptal edildi':'Sunucu zaman aşımına uğradı ('+Math.round(timeoutMs/1000)+' sn)');
+    throw error;
+  }finally{clearTimeout(timer);if(parentSignal)parentSignal.removeEventListener('abort',abortFromParent)}
+}
+async function searchYouTubeOfficial(q,key,signal){
+  const params=new URLSearchParams({part:'snippet',type:'video',maxResults:'12',regionCode:'TR',q,key});
+  const data=await fetchJsonTimed('https://youtube.googleapis.com/youtube/v3/search?'+params.toString(),6000,signal);
+  if(data.error)throw new Error(data.error.message||'YouTube API hatası');
+  const items=(data.items||[]).filter(x=>x.id&&x.id.videoId&&x.snippet);
+  if(!items.length)return {videos:[],provider:'YouTube Data API'};
+  const ids=items.map(x=>x.id.videoId).join(',');
+  const detailParams=new URLSearchParams({part:'contentDetails,statistics',id:ids,key});
+  let detailMap={};
+  try{
+    const details=await fetchJsonTimed('https://youtube.googleapis.com/youtube/v3/videos?'+detailParams.toString(),3500,signal);
+    for(const v of (details.items||[]))detailMap[v.id]=v;
+  }catch(e){if(signal?.aborted)throw e;}
+  const videos=items.map(x=>{
+    const id=x.id.videoId,sn=x.snippet||{},d=detailMap[id]||{};
+    return {videoId:id,title:sn.title,author:sn.channelTitle,publishedText:sn.publishedAt?new Date(sn.publishedAt).toLocaleDateString('tr-TR'):'',thumbnail:sn.thumbnails?.medium?.url||sn.thumbnails?.high?.url||sn.thumbnails?.default?.url||'',lengthSeconds:isoDurationSeconds(d.contentDetails?.duration),viewCount:d.statistics?.viewCount||0};
+  });
+  return {videos,provider:'YouTube Data API'};
+}
+async function searchYouTubeRelay(q,signal){
+  const tasks=videoSearchInstances.map(async host=>{
+    const params=new URLSearchParams({q,type:'video',sort:'relevance',region:'TR',page:'1'});
+    const data=await fetchJsonTimed(host+'/api/v1/search?'+params.toString(),4800,signal);
+    if(!Array.isArray(data))throw new Error('Beklenmeyen API yanıtı');
+    const videos=data.filter(v=>v&&typeof v.videoId==='string'&&/^[\w-]{11}$/.test(v.videoId)&&(v.type==='video'||!v.type)).slice(0,12);
+    if(!videos.length)throw new Error('Bu sunucuda video sonucu bulunamadı');
+    return {videos,provider:new URL(host).hostname};
+  });
+  return Promise.any(tasks);
+}
+async function searchYouTubeMetadata(q,signal){
+  const key=$('youtubeApiKey').value.trim();
+  if(key){try{return await searchYouTubeOfficial(q,key,signal)}catch(error){if(signal?.aborted)throw error;const relay=await searchYouTubeRelay(q,signal);relay.warning='Resmî API anahtarı kullanılamadı: '+error.message;return relay}}
+  return searchYouTubeRelay(q,signal);
+}
+async function searchArchiveMetadata(q,signal){
+  const params=new URLSearchParams();params.set('q',`(${q}) AND mediatype:movies`);['identifier','title','description','year','licenseurl'].forEach(f=>params.append('fl[]',f));params.set('rows','10');params.set('page','1');params.set('output','json');
+  const data=await fetchJsonTimed(archiveSearchUrl+'?'+params.toString(),6000,signal);
+  return {docs:data.response?.docs||[],total:data.response?.numFound||0};
+}
+function renderYouTubeVideos(videos, provider='YouTube araması'){
+  if(!videos.length)return '';
+  return '<div class="search-section-title"><span>▶</span><div><b>YouTube sonuçları</b><small>Başlık, kanal ve video bilgileri</small></div></div>'+videos.map(v=>{
+    const rawTitle=v.title||'Başlıksız video';
+    const title=esc(rawTitle);
+    const author=esc(v.author||'Kanal bilgisi yok');
+    const duration=v.lengthSeconds==null?'Süre bilgisi yok':fmtTime(Number(v.lengthSeconds));
+    const views=compactCount(v.viewCount);
+    const published=esc(v.publishedText||'Yayın tarihi belirtilmemiş');
+    const description=String(v.description||v.descriptionHtml||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+    const summary=description?esc(description.slice(0,190))+(description.length>190?'…':''):'Bu video için açıklama bilgisi sağlanmadı.';
+    const watch='https://www.youtube.com/watch?v='+encodeURIComponent(v.videoId);
+    const thumb=esc(youtubeThumb(v));
+    const timeOverlay=v.lengthSeconds==null?'Süre yok':fmtTime(Number(v.lengthSeconds));
+    const videoId=esc(v.videoId||'—');
+    const providerLabel=esc(provider||'YouTube araması');
+    return `<article class="search-result yt-result">
+      <div class="yt-cover"><img class="yt-thumb" loading="lazy" src="${thumb}" alt="${title} video kapağı" referrerpolicy="no-referrer"><span class="yt-duration">${esc(timeOverlay)}</span><span class="yt-platform">YOUTUBE</span></div>
+      <div class="yt-card-body">
+        <div class="yt-channel-row"><span class="yt-channel-avatar">${esc((v.author||'Y').trim().charAt(0).toUpperCase())}</span><span class="yt-channel-name">${author}</span><span class="yt-source-label">${providerLabel}</span></div>
+        <div class="yt-info"><h3>${title}</h3></div>
+        <div class="yt-meta-grid">
+          <div class="yt-meta-item"><span class="meta-icon">◷</span><span><small>SÜRE</small><b>${esc(duration)}</b></span></div>
+          <div class="yt-meta-item"><span class="meta-icon">◉</span><span><small>GÖRÜNTÜLENME</small><b>${esc(views)}</b></span></div>
+          <div class="yt-meta-item"><span class="meta-icon">▦</span><span><small>YAYIN TARİHİ</small><b>${published}</b></span></div>
+        </div>
+        <p class="yt-description">${summary}</p>
+        <div class="yt-card-footer">
+          <span class="yt-channel-id">Video ID · ${videoId}</span>
+          <div class="yt-actions"><a class="yt-watch" href="${watch}" target="_blank" rel="noopener noreferrer">YouTube’da izle <span>↗</span></a><span class="source-note" style="margin:0;padding:0;border:0">MP4 indirme bu kaynakta desteklenmiyor</span></div>
+        </div>
+        <div class="source-note">YouTube videosu bu HTML sayfasından doğrudan MP4 olarak indirilemez. YouTube'da resmî çevrimdışı kaydetme seçeneği sunuluyorsa oradan kullanılabilir.</div>
+      </div>
+    </article>`;
+  }).join('');
+}
+function renderArchiveDocs(docs){
+  if(!docs.length)return '';
+  return '<div class="search-section-title"><span>▣</span><div><b>Açık video arşivi</b><small>Dosya indirmeye uygun açık koleksiyonlar</small></div></div>'+docs.map(d=>{
+    const identifier=d.identifier||'';
+    const title=Array.isArray(d.title)?d.title[0]:d.title||identifier;
+    const desc=Array.isArray(d.description)?d.description.join(' '):d.description||'Açıklama yok.';
+    const year=d.year||'Yıl belirtilmemiş';
+    const license=d.licenseurl||'';
+    const image='https://archive.org/services/img/'+encodeURIComponent(identifier);
+    return `<article class="search-result archive-result" data-identifier="${esc(identifier)}">
+      <div class="archive-cover"><img loading="lazy" src="${image}" alt="${esc(title)} kapak görseli" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span>INTERNET ARCHIVE</span></div>
+      <div class="archive-card-body"><h3>${esc(title)}</h3><p>${esc(String(desc).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,260))}</p>
+      <div class="archive-meta"><span>▦ ${esc(year)}</span><span>${license?'✓ Lisans bilgisi mevcut':'ⓘ Lisans belirtilmemiş'}</span></div>
+      <div class="result-actions"><button class="download-option" type="button" data-files="${esc(identifier)}">İndirilebilir dosyalar ↓</button><a class="yt-watch" href="https://archive.org/details/${encodeURIComponent(identifier)}" target="_blank" rel="noopener">Kaynağı aç ↗</a></div></div>
+    </article>`;
+  }).join('');
+}
+async function searchAllSources(){
+  const q=$('searchInput').value.trim();if(!q){toast('Aramak istediğin videoyu yaz.');return}
+  if(activeSearchController)activeSearchController.abort();
+  const controller=new AbortController();activeSearchController=controller;
+  const btn=$('searchArchiveBtn');const cancel=$('cancelSearchBtn');btn.disabled=true;btn.textContent='Aranıyor…';cancel.style.display='inline-flex';$('searchStatus').textContent='YouTube ve açık arşivler sorgulanıyor. En fazla birkaç saniye içinde sonuç veya hata gösterilecek…';$('searchResults').innerHTML='';
+  try{
+    const [ytResult,archiveResult]=await Promise.allSettled([searchYouTubeMetadata(q,controller.signal),searchArchiveMetadata(q,controller.signal)]);
+    if(controller.signal.aborted)throw new Error('Arama iptal edildi.');
+    const youtube=ytResult.status==='fulfilled'?ytResult.value:null;
+    const archive=archiveResult.status==='fulfilled'?archiveResult.value:{docs:[],total:0,error:archiveResult.reason};
+    const parts=[];
+    if(youtube?.videos?.length){parts.push(renderYouTubeVideos(youtube.videos,youtube.provider));if(youtube.warning)parts.push(`<div class="microcopy">${esc(youtube.warning)}</div>`)}
+    else{
+      const why=ytResult.status==='rejected'?(ytResult.reason?.message||'Arama sunucuları yanıt vermedi'):'Bu arama için sonuç dönmedi';
+      parts.push(`<div class="search-fallback"><b>YouTube sonuçları uygulama içine alınamadı.</b><br>${esc(why)}. Bu, YouTube'da sonuç olmadığı anlamına gelmez. <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">“${esc(q)}” için YouTube'da ara ↗</a><br><span style="color:#8992aa">Daha kararlı uygulama içi arama için gelişmiş ayarlara kendi YouTube Data API anahtarını ekleyebilirsin.</span></div>`);
+    }
+    if(archive.docs.length)parts.push(renderArchiveDocs(archive.docs));
+    else if(archive.error)parts.push(`<div class="search-fallback">Açık arşiv şu anda yanıt vermedi: ${esc(archive.error.message||'Bağlantı hatası')}.</div>`);
+    else parts.push('<div class="microcopy">Internet Archive açık koleksiyonunda bu arama için eşleşme bulunamadı.</div>');
+    $('searchResults').innerHTML=parts.join('');
+    const ytCount=youtube?.videos?.length||0;const arCount=archive.docs.length;
+    $('searchStatus').textContent=`Arama tamamlandı · YouTube: ${ytCount?ytCount+' sonuç ('+youtube.provider+')':'erişilemedi'} · Açık arşiv: ${archive.total||0} sonuç.`;
+    if(ytCount||arCount)addHistory('Video arama',q,`YouTube: ${ytCount} · Açık arşiv: ${arCount}`);
+  }catch(error){
+    $('searchStatus').textContent=error.message==='Arama iptal edildi.'?'Arama durduruldu.':'Arama tamamlanamadı: '+(error.message||'beklenmeyen hata');
+    $('searchResults').innerHTML='<div class="search-fallback">Arama işlemi durdu. Tekrar deneyebilir veya YouTube aramasını ayrı sekmede açabilirsin.</div>';
+  }finally{
+    if(activeSearchController===controller)activeSearchController=null;
+    btn.disabled=false;btn.textContent='Ara  →';cancel.style.display='none';
+  }
+}
+$('searchResults').addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-files]');if(!btn)return;
+  const id=btn.dataset.files;const card=btn.closest('.search-result');let box=card.querySelector('.download-links');
+  if(box){box.remove();btn.textContent='İndirilebilir dosyalar ↓';return}
+  btn.disabled=true;btn.textContent='Dosyalar aranıyor…';
+  try{
+    const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(id),{signal:AbortSignal.timeout?AbortSignal.timeout(10000):undefined});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const meta=await r.json();
+    const files=(meta.files||[]).filter(f=>/\.(mp4|m4v|webm|mp3|m4a|ogg|wav)$/i.test(f.name||'')&&f.source!=='metadata'&&!f.name.endsWith('_thumb.jpg')).slice(0,15);
+    box=document.createElement('div');box.className='download-links';
+    if(!files.length){box.textContent='Bu kayıtta doğrudan MP4 / ses dosyası bulunamadı.'}
+    else{
+      box.innerHTML=files.map(f=>{
+        const size=f.size?fmtBytes(Number(f.size)):'Boyut bilinmiyor';
+        const url='https://archive.org/download/'+encodeURIComponent(id)+'/'+f.name.split('/').map(encodeURIComponent).join('/')+'?download=1';
+        return `<a href="${url}" download="${esc(f.name.split('/').pop())}" aria-label="${esc(f.name)} indir">⬇ Tarayıcıdan indir · ${esc(f.name)} · ${esc(size)}</a>`;
+      }).join('');
+    }
+    card.appendChild(box);btn.textContent='Dosyaları gizle ↑';
+  }catch(err){toast('Dosya listesi alınamadı: '+(err.message||'hata'));btn.textContent='Tekrar dene ↓'}
+  finally{btn.disabled=false}
+});
+
+function setResultsView(mode){
+  const cards=mode==='cards';
+  $('searchResults').classList.toggle('cards-view',cards);
+  $('searchResults').classList.toggle('list-view',!cards);
+  document.querySelectorAll('[data-result-view]').forEach(button=>{
+    const active=button.dataset.resultView===mode;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+  try{localStorage.setItem('pixelmp4_result_view',mode)}catch{}
+}
+document.querySelectorAll('[data-result-view]').forEach(button=>button.addEventListener('click',()=>setResultsView(button.dataset.resultView)));
+let savedResultsView='cards';try{savedResultsView=localStorage.getItem('pixelmp4_result_view')||'cards'}catch{}
+setResultsView(savedResultsView==='list'?'list':'cards');
+
+$('inspectBtn').addEventListener('click',inspectUrl);$('urlInput').addEventListener('keydown',e=>{if(e.key==='Enter')inspectUrl()});
+function addQueue(name,detail,url,status='Hazır'){const item={id:Date.now()+Math.random(),name,detail,url,status,progress:0};state.queue.unshift(item);renderQueue();return item}
+async function downloadDirect(url,name,type){const item=addQueue(name,'Doğrudan medya bağlantısı',url,'Bağlanıyor');toast('İndirme başlatılıyor…');if(window.PixelNative&&typeof window.PixelNative.download==='function'){try{const result=window.PixelNative.download(url,safeFilename(name),type==='Ses'?'audio/mpeg':'video/mp4');if(result!==true)throw new Error('Android indirme yöneticisi isteği kabul etmedi');item.status='İndirme yöneticisine eklendi';item.detail='Android İndirme Yöneticisi';item.progress=0;renderQueue();addHistory('İndirme',item.name,'Android İndirme Yöneticisi');toast('İndirme Android İndirme Yöneticisi’ne eklendi.');return}catch(e){item.status='Hata';item.detail=String(e.message||e);renderQueue();toast('İndirme başlatılamadı: '+item.detail);return}}try{const r=await fetch(url,{mode:'cors'});if(!r.ok)throw new Error('HTTP '+r.status);const blob=await r.blob();const obj=URL.createObjectURL(blob);const a=document.createElement('a');a.href=obj;a.download=safeFilename(name)|| (type==='Ses'?'pixel-audio':'pixel-video');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(obj),60000);item.status='Tamamlandı';item.detail=fmtBytes(blob.size);item.progress=100;addHistory('İndirme',item.name,fmtBytes(blob.size));toast('İndirme tamamlandı. Dosyanı İndirilenler klasöründe kontrol et.')}catch(e){item.status='Engellendi';item.detail='Tarayıcı indirmeye erişemedi: '+(e.message||'CORS / sunucu kısıtlaması');toast('Sunucu veya tarayıcı indirmeye izin vermedi.');}renderQueue()}
+function safeFilename(name){return String(name).replace(/[\\/:*?"<>|]+/g,'_').slice(0,150)}
+function renderQueue(){const n=state.queue.length;$('queueCount').textContent=n;$('statQueue').textContent=n;const el=$('queueList');if(!n){el.innerHTML='<div class="empty-state"><div class="big">⇩</div><b>Kuyruk şimdilik boş</b>Doğrudan bir medya bağlantısını analiz edip indirmeyi başlat.</div>'}else{el.innerHTML=state.queue.map(q=>`<div class="queue-item"><div class="queue-icon">⇩</div><div><div class="queue-name">${esc(q.name)}</div><div class="queue-detail">${esc(q.detail)} · ${esc(q.status)}</div><div class="progress"><i style="width:${q.progress}%"></i></div></div><span class="queue-action">${q.status==='Tamamlandı'?'✓ Bitti':q.status==='Engellendi'?'! Hata':'URL'}</span></div>`).join('') }renderRecent()}
+function renderRecent(){const list=$('recentList');const recent=state.history.slice(0,4);$('recentEmpty').style.display=recent.length?'none':'block';list.innerHTML=recent.map(h=>`<div class="queue-item"><div class="queue-icon">${h.kind==='İndirme'?'⇩':'◷'}</div><div><div class="queue-name">${esc(h.title)}</div><div class="queue-detail">${esc(h.kind)} · ${esc(h.detail)}</div></div><span class="small-muted">${esc(h.time.split(' ')[1]||'')}</span></div>`).join('')}
+function renderHistory(){const el=$('historyList');if(!state.history.length){el.innerHTML='<div class="empty-state"><div class="big">◷</div><b>Henüz geçmiş yok</b>Yaptığın işlemler burada görünür.</div>';return}el.innerHTML=state.history.map(h=>`<div class="queue-item"><div class="queue-icon">${h.kind==='İndirme'?'⇩':'◷'}</div><div><div class="queue-name">${esc(h.title)}</div><div class="queue-detail">${esc(h.kind)} · ${esc(h.detail)}</div></div><span class="small-muted">${esc(h.time)}</span></div>`).join('')}
+$('clearQueue').addEventListener('click',()=>{state.queue=[];renderQueue();toast('Kuyruk temizlendi.')});$('clearHistory').addEventListener('click',()=>{state.history=[];try{localStorage.removeItem('pixelmp4_history')}catch{}renderHistory();renderRecent();toast('Geçmiş silindi.')});
+function openPicker(){$('fileInput').click()}$('dropzone').addEventListener('click',openPicker);$('fileInput').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)analyzeFile(f);e.target.value=''});
+['dragenter','dragover'].forEach(ev=>$('dropzone').addEventListener(ev,e=>{e.preventDefault();$('dropzone').classList.add('drag')}));['dragleave','drop'].forEach(ev=>$('dropzone').addEventListener(ev,e=>{e.preventDefault();$('dropzone').classList.remove('drag')}));$('dropzone').addEventListener('drop',e=>{const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)analyzeFile(f)});
+function analyzeFile(file){if(!file)return;if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);state.objectUrl=URL.createObjectURL(file);state.selected=file;state.filesAnalyzed++;$('statFiles').textContent=state.filesAnalyzed;const isVideo=file.type.startsWith('video/')||/\.(mp4|m4v|mov|webm|mkv|ogv)$/i.test(file.name);const media=document.createElement(isVideo?'video':'audio');media.preload='metadata';media.src=state.objectUrl;media.onloadedmetadata=()=>{const duration=media.duration;const width=isVideo?media.videoWidth:null;const height=isVideo?media.videoHeight:null;const bitrate=Number.isFinite(duration)&&duration>0?file.size*8/duration/1000:null;const ratio=width&&height?(width/height).toFixed(3):'—';const kind=isVideo?'Video':'Ses';const specs=[['Dosya boyutu',fmtBytes(file.size)],['Süre',fmtTime(duration)],['Çözünürlük',width&&height?`${width} × ${height}`:'Ses dosyası'],['Format / MIME',file.type||'Tarayıcı tanımadı'],['Tahmini bitrate',bitrate?Math.round(bitrate)+' kbps':'Hesaplanamadı'],['En-boy oranı',ratio],['Son değiştirilme',file.lastModified?new Date(file.lastModified).toLocaleString('tr-TR'):'Bilinmiyor'],['Dosya uzantısı',(file.name.split('.').pop()||'—').toUpperCase()],['Dosya türü',kind]];state.currentSpecs={duration,width,height,bitrate,ratio,kind};
+let preview='';if(isVideo){preview=`<video class="thumb" id="localPreview" controls playsinline preload="metadata" src="${state.objectUrl}"></video>`}else{preview='<div class="thumb" style="display:grid;place-items:center;font-size:25px;color:#a994ff">♫</div>'}
+$('fileInfo').innerHTML=`<div class="file-overview">${preview}<div style="min-width:0"><div class="file-name">${esc(file.name)}</div><div class="file-sub">${kind} · ${fmtBytes(file.size)} · Yerel dosya</div><div class="file-sub green">✓ Metadata okundu</div></div></div><div class="spec-grid">${specs.map(s=>`<div class="spec"><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join('')}</div><div class="file-buttons"><button class="secondary" id="saveOriginalBtn">Orijinal dosyayı kaydet ↓</button>${isVideo?'<button class="primary" id="mp3Btn" style="height:35px">MP3’e dönüştür ♫</button>':'<button class="primary" id="downloadAudioBtn" style="height:35px">Ses dosyasını kaydet ↓</button>'}<button class="secondary" id="clearFileBtn">Kaldır</button></div><p class="small-muted" style="margin:10px 0 0">Bitrate değeri dosya boyutu / süre üzerinden tahmin edilir; gerçek video ve ses bitrate değerleri farklı olabilir.</p>`;$('fileInfo').classList.add('show');
+$('saveOriginalBtn').onclick=()=>saveBlob(file,file.name);$('clearFileBtn').onclick=clearFile;if(isVideo){$('mp3Btn').onclick=()=>convertToMp3(file)}else{$('downloadAudioBtn').onclick=()=>saveBlob(file,file.name)};media.remove();addHistory('Dosya analizi',file.name,`${kind} · ${fmtBytes(file.size)} · ${fmtTime(duration)}`)};
+media.onerror=()=>{$('fileInfo').classList.add('show');$('fileInfo').innerHTML=`<div class="notice"><span>!</span><div>Dosya seçildi ancak tarayıcı metadata bilgilerini okuyamadı. Dosya biçimi tarayıcı tarafından desteklenmiyor veya dosya bozuk olabilir.<br><b>${esc(file.name)}</b> · ${fmtBytes(file.size)} · ${esc(file.type||'MIME bilinmiyor')}</div></div><div class="file-buttons"><button class="secondary" id="saveUnknownBtn">Orijinali indir ↓</button><button class="secondary" id="clearFileBtn">Kaldır</button></div>`;$('saveUnknownBtn').onclick=()=>saveBlob(file,file.name);$('clearFileBtn').onclick=clearFile};}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=safeFilename(name);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Dosya kaydetme başlatıldı.');addHistory('İndirme',name,fmtBytes(blob.size))}
+function clearFile(){if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);state.objectUrl=null;state.selected=null;$('fileInfo').classList.remove('show');$('fileInfo').innerHTML='';toast('Dosya kaldırıldı.')}
+let lamePromise=null;function loadLame(){if(window.lamejs)return Promise.resolve(window.lamejs);if(lamePromise)return lamePromise;lamePromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js';s.onload=()=>window.lamejs?resolve(window.lamejs):reject(new Error('MP3 kodlayıcısı yüklenemedi'));s.onerror=()=>reject(new Error('MP3 kodlayıcısı indirilemedi. İnternet bağlantısını kontrol et.'));document.head.appendChild(s)});return lamePromise}
+function toInt16(float32){const out=new Int16Array(float32.length);for(let i=0;i<float32.length;i++){const x=Math.max(-1,Math.min(1,float32[i]));out[i]=x<0?x*32768:x*32767}return out}
+async function convertToMp3(file){if(file.size>180*1024*1024){toast('Bu dosya 180 MB’tan büyük. Tablet belleği için daha küçük bir dosya dene.');return}const btn=$('mp3Btn');btn.disabled=true;btn.textContent='Hazırlanıyor…';const item=addQueue(file.name.replace(/\.[^.]+$/,'')+'.mp3','MP3 dönüştürme',null,'İşleniyor');try{const lame=await loadLame();const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)throw new Error('Bu tarayıcı ses çözümlemeyi desteklemiyor.');const ctx=new AudioCtx();const buf=await file.arrayBuffer();const audio=await ctx.decodeAudioData(buf.slice(0));const channels=Math.min(2,audio.numberOfChannels);const sampleRate=audio.sampleRate;const kbps=192;const encoder=new lame.Mp3Encoder(channels,sampleRate,kbps);const left=toInt16(audio.getChannelData(0));const right=channels===2?toInt16(audio.getChannelData(1)):null;const chunk=1152;const parts=[];for(let i=0;i<left.length;i+=chunk){const l=left.subarray(i,Math.min(i+chunk,left.length));let mp3=channels===2?encoder.encodeBuffer(l,right.subarray(i,Math.min(i+chunk,right.length))):encoder.encodeBuffer(l);if(mp3.length)parts.push(new Uint8Array(mp3));item.progress=Math.min(99,Math.round((i/left.length)*100));renderQueue()}const end=encoder.flush();if(end.length)parts.push(new Uint8Array(end));const out=new Blob(parts,{type:'audio/mpeg'});saveBlob(out,file.name.replace(/\.[^.]+$/,'')+'.mp3');item.status='Tamamlandı';item.progress=100;item.detail=fmtBytes(out.size)+' · 192 kbps';addHistory('MP3 dönüştürme',file.name,`${fmtBytes(out.size)} MP3`);toast('MP3 dosyası hazır.');await ctx.close()}catch(e){item.status='Hata';item.detail=e.message||'Dönüştürme başarısız';toast('MP3 dönüştürülemedi: '+(e.message||'Bilinmeyen hata'))}finally{btn.disabled=false;btn.textContent='MP3’e dönüştür ♫';renderQueue()}}
+renderQueue();renderHistory();renderRecent();
+})();
+</script>
+</body>
+</html>
